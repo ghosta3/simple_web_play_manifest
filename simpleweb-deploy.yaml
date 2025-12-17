@@ -12,14 +12,13 @@ spec:
       workload.user.cattle.io/workloadselector: apps.deployment-dotnet-testweb
   template:
     metadata:
-      creationTimestamp: null
       labels:
         workload.user.cattle.io/workloadselector: apps.deployment-dotnet-testweb
       namespace: dotnet
     spec:
       containers:
         - image: ghosta4/common:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           name: main-web
           ports:
             - containerPort: 8080

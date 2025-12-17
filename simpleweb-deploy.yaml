@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    workload.user.cattle.io/workloadselector: apps.deployment-dotnet-testweb
+  name: simplewebplay
+  namespace: dotnet
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      workload.user.cattle.io/workloadselector: apps.deployment-dotnet-testweb
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        workload.user.cattle.io/workloadselector: apps.deployment-dotnet-testweb
+      namespace: dotnet
+    spec:
+      containers:
+        - image: ghosta4/common:latest
+          imagePullPolicy: IfNotPresent
+          name: main-web
+          ports:
+            - containerPort: 8080
+              name: 8080tcp
+              protocol: TCP
+            - containerPort: 8081
+              name: 8081tcp
+              protocol: TCP
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always

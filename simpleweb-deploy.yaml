@@ -6,7 +6,7 @@ metadata:
   name: simplewebplay
   namespace: dotnet
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       workload.user.cattle.io/workloadselector: apps.deployment-dotnet-testweb
